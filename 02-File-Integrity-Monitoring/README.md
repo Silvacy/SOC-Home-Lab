@@ -131,3 +131,30 @@ All activities were performed in an authorized and controlled home lab environme
 - User and process attribution
 - PowerShell
 - Security event documentation
+
+## Evidence
+
+### 1. File Creation Detection
+
+Wazuh detected the creation of a file within the monitored
+directory using rule 554.
+
+![File creation](screenshots/file-created.png)
+
+### 2. File Modification and Integrity Analysis
+
+Wazuh detected changes to the monitored file using rule 550.
+
+The investigation included cryptographic hash comparison,
+file attribute changes, Who-data monitoring, user attribution,
+and process identification.
+
+![File modification](screenshots/file-modified.png)
+
+### 3. File Deletion Detection
+
+Wazuh detected the deletion of the monitored file.
+Previously recorded file hashes remained available
+for investigation.
+
+![File deletion](screenshots/file-deleted.png)
