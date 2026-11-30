@@ -1,1 +1,16 @@
+<!--
+    Wazuh File Integrity Monitoring
+    Windows endpoint - SOC Home Lab
 
+    Configuration excerpt from ossec.conf.
+    Added inside the existing syscheck section.
+-->
+
+<syscheck>
+    <disabled>no</disabled>
+
+    <directories
+        whodata="yes"
+        check_all="yes"
+        report_changes="yes">C:\SOC-Lab</directories>
+</syscheck>
