@@ -2,40 +2,46 @@
 
 ## Overview
 
-This repository documents my hands-on cybersecurity home lab, designed to develop practical skills in Security Operations Center (SOC) activities, security monitoring, threat detection, alert triage, and incident investigation.
+This repository documents my hands-on cybersecurity home lab,
+focused on Security Operations Center (SOC) operations, endpoint
+monitoring, threat detection, alert triage, and incident investigation.
 
-The environment uses Wazuh SIEM to collect, analyze, and correlate security events from a Windows endpoint.
-
-## Objectives
-
-- Develop practical SOC analyst skills.
-- Configure and manage a SIEM environment.
-- Investigate Windows security events.
-- Understand endpoint monitoring and threat detection.
-- Analyze security alerts and MITRE ATT&CK classifications.
-- Document security investigations and findings.
+The environment uses Wazuh SIEM to collect, analyze, and correlate
+security events from a Windows endpoint.
 
 ## Lab Environment
 
 | Component | Technology |
 |---|---|
-| Host operating system | Windows 11 |
+| Host OS | Windows 11 |
 | Virtualization | Oracle VirtualBox |
 | SIEM | Wazuh |
-| SIEM server | Linux virtual machine |
-| Monitored endpoint | Windows 11 |
+| SIEM Server | Linux VM |
+| Endpoint Monitoring | Wazuh Agent and Sysmon |
 | Scripting | PowerShell |
-| Security framework | MITRE ATT&CK |
+| Security Framework | MITRE ATT&CK |
 
-## Planned Labs
+## Architecture
 
-- Sysmon and process monitoring
-- Suspicious PowerShell activity
-- Network connection monitoring
-- Threat intelligence and malware detection
-- Brute-force detection
-- Custom Wazuh detection rules
-- Incident response simulations
+```mermaid
+flowchart TD
+    A[Windows 11 Endpoint] --> B[Windows Event Logs]
+    A --> C[Sysmon]
+    C --> B
+    B --> D[Wazuh Agent]
+    A --> D
+    D --> E[Wazuh Manager - Linux VM]
+    E --> F[Wazuh Dashboard]
+    F --> G[Security Investigation]
+```
+
+## Completed Labs
+
+| Lab | Description | Status |
+|---|---|---|
+| [01 - Authentication Monitoring](./01-Authentication-Monitoring/) | Windows authentication failure investigation | Completed |
+| [02 - File Integrity Monitoring](./02-File-Integrity-Monitoring/) | File integrity, hash analysis and user attribution | Completed |
+| [03 - Sysmon and Process Monitoring](./03-Sysmon-Process-Monitoring/) | Process correlation and account discovery detection | Completed |
 
 ## Skills Demonstrated
 
@@ -43,11 +49,25 @@ The environment uses Wazuh SIEM to collect, analyze, and correlate security even
 - Windows security event analysis
 - Endpoint security monitoring
 - File Integrity Monitoring (FIM)
-- Cryptographic hash analysis
-- Windows auditing
+- Microsoft Sysmon
+- Process tree reconstruction
+- Process GUID correlation
+- Event timeline analysis
+- Cryptographic hash verification
+- PowerShell security automation
 - Security alert triage
 - MITRE ATT&CK analysis
 - Security investigation documentation
+
+## Planned Labs
+
+- Suspicious PowerShell activity
+- Network connection monitoring
+- Threat intelligence and malware detection
+- Brute-force detection
+- Custom Wazuh detection rules
+- MITRE ATT&CK investigation
+- Incident response simulation
 
 ## Certifications
 
@@ -56,6 +76,9 @@ The environment uses Wazuh SIEM to collect, analyze, and correlate security even
 
 ## Disclaimer
 
-All activities documented in this repository were conducted in a controlled, authorized home lab environment for educational purposes.
+All activities documented in this repository were conducted
+in a controlled, authorized home lab environment for
+educational purposes.
 
-This repository is continuously updated as I develop my practical cybersecurity skills.
+This repository is continuously updated as I develop
+my practical cybersecurity skills.
