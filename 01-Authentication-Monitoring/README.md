@@ -76,3 +76,52 @@ Repeated authentication failure correlation and brute-force detection were defer
 - Authentication failure code analysis
 - MITRE ATT&CK interpretation
 - Security investigation documentation
+
+## Evidence
+
+### 1. Authentication Failure Detection
+
+Five Windows authentication failure alerts were detected
+within a 24-hour monitoring period using Event ID 4625.
+
+All five alerts were classified under Wazuh rule 60122
+with severity level 5.
+
+![Authentication detection](screenshots/authentication-detection.png)
+
+### 2. Authentication Event Analysis
+
+The event details were investigated to identify the source IP,
+logon type, authentication package, responsible process,
+status and substatus codes.
+
+The investigation identified a local interactive
+authentication failure.
+
+![Authentication details](screenshots/authentication-details.png)
+
+### 3. Wazuh Rule Classification
+
+The alert was mapped to MITRE ATT&CK technique T1531
+(Account Access Removal), under the Impact tactic.
+
+This classification alone does not establish that
+malicious activity occurred.
+
+![Rule classification](screenshots/authentication-rule.png)
+
+## Additional Findings
+
+- Five authentication failures were observed within 24 hours.
+- Four failures occurred within approximately nine seconds.
+- All five alerts had severity level 5.
+- The investigated event originated from the loopback address.
+- No brute-force correlation alert was demonstrated.
+
+## Lessons Learned
+
+- Distinguishing Windows Event IDs from Wazuh rule IDs.
+- Interpreting Windows authentication failure codes.
+- Investigating authentication event frequency.
+- Understanding the limitations of automated alert classification.
+- Distinguishing security alerts from confirmed security incidents.
