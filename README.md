@@ -22,34 +22,44 @@ The primary objective is to develop practical cybersecurity skills through contr
 | Threat intelligence | VirusTotal, IPinfo |
 | Threat framework | MITRE ATT&CK |
 
-### Monitoring Workflow
+### Monitoring Architecture
 
 ```mermaid
 flowchart TD
-    subgraph Windows["Windows 11 Endpoint"]
-        A[Windows Security Logs]
-        B[Sysmon]
-        C[PowerShell Logs]
-        D[File Integrity Monitoring]
-        E[Wazuh Agent]
+    subgraph ENDPOINT["Windows 11 Endpoint"]
+        A("Windows Security Logs")
+        B("Sysmon Telemetry")
+        C("PowerShell Logs")
+        D("File Integrity Monitoring")
+        E("Wazuh Agent")
 
-        A --> E
-        B --> E
-        C --> E
-        D --> E
+        A & B & C & D --> E
     end
 
-    subgraph SIEM["Wazuh SIEM - Linux VM"]
-        F[Wazuh Manager]
-        G[Wazuh Indexer]
-        H[Wazuh Dashboard]
+    subgraph SIEM["Wazuh SIEM · Linux VM"]
+        F("Wazuh Manager")
+        G("Wazuh Indexer")
+        H("Wazuh Dashboard")
 
-        F --> G
-        G --> H
+        F --> G --> H
     end
 
-    E --> F
-    H --> I[Security Investigation]
+    E -->|Event Forwarding| F
+    H --> I("SOC Analyst")
+    I --> J("Alert Triage & Investigation")
+
+    classDef endpoint fill:#172554,stroke:#60a5fa,color:#ffffff
+    classDef agent fill:#164e63,stroke:#22d3ee,color:#ffffff
+    classDef siem fill:#312e81,stroke:#818cf8,color:#ffffff
+    classDef analyst fill:#064e3b,stroke:#34d399,color:#ffffff
+
+    class A,B,C,D endpoint
+    class E agent
+    class F,G,H siem
+    class I,J analyst
+
+    style ENDPOINT fill:#111827,stroke:#475569,color:#ffffff
+    style SIEM fill:#111827,stroke:#818cf8,color:#ffffff
 ```
 
 ## Completed Labs
