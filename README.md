@@ -24,23 +24,32 @@ The primary objective is to develop practical cybersecurity skills through contr
 
 ### Monitoring Workflow
 
-```text
-Windows Endpoint
-       |
-       |-- Windows Security Logs
-       |-- Sysmon
-       |-- PowerShell Logs
-       |-- File Integrity Monitoring
-       |
-   Wazuh Agent
-       |
-   Wazuh Manager
-       |
-   Wazuh Indexer
-       |
-   Wazuh Dashboard
-       |
-   Security Investigation
+```mermaid
+flowchart TD
+    subgraph Windows["Windows 11 Endpoint"]
+        A[Windows Security Logs]
+        B[Sysmon]
+        C[PowerShell Logs]
+        D[File Integrity Monitoring]
+        E[Wazuh Agent]
+
+        A --> E
+        B --> E
+        C --> E
+        D --> E
+    end
+
+    subgraph SIEM["Wazuh SIEM - Linux VM"]
+        F[Wazuh Manager]
+        G[Wazuh Indexer]
+        H[Wazuh Dashboard]
+
+        F --> G
+        G --> H
+    end
+
+    E --> F
+    H --> I[Security Investigation]
 ```
 
 ## Completed Labs
