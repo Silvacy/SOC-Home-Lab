@@ -2,118 +2,195 @@
 
 ## Overview
 
-This repository documents my hands-on cybersecurity home lab, focused on Security Operations Center (SOC) operations, endpoint monitoring, threat detection, alert triage and incident investigation.
+This project documents the development of a Security Operations Center (SOC) home lab focused on security monitoring, threat detection, log analysis, and incident investigation.
 
-The environment uses Wazuh SIEM to collect, analyze and correlate security events from a Windows endpoint.
+The environment simulates real-world SOC activities using a Windows endpoint monitored by Wazuh SIEM, Sysmon, and native Windows security logging.
 
-Each lab includes controlled simulations, configuration files, reproducible scripts, detection evidence, investigation results and observed limitations.
+The primary objective is to develop practical cybersecurity skills through controlled security simulations, telemetry analysis, event correlation, and investigation of suspicious activities.
 
-## Lab Environment
+## Lab Architecture
 
 | Component | Technology |
 |---|---|
-| Host OS | Windows 11 |
+| Monitored endpoint | Windows 11 |
 | Virtualization | Oracle VirtualBox |
 | SIEM | Wazuh |
-| SIEM Server | Linux VM |
-| Endpoint Monitoring | Wazuh Agent and Sysmon |
-| File Monitoring | Wazuh FIM and Who-data |
-| Scripting | PowerShell |
-| PowerShell Monitoring | Script Block Logging and Module Logging |
-| Log Analysis | Windows Event Viewer, grep and jq |
-| Security Framework | MITRE ATT&CK |
+| Endpoint monitoring | Wazuh Agent |
+| System monitoring | Microsoft Sysmon |
+| Event analysis | Windows Event Viewer |
+| Command-line analysis | PowerShell, Linux, jq |
+| Threat intelligence | VirusTotal, IPinfo |
+| Threat framework | MITRE ATT&CK |
 
-## Architecture
+### Monitoring Workflow
 
-```mermaid
-flowchart TD
-    A[Windows 11 Endpoint] --> B[Windows Event Logs]
-    A --> C[Sysmon]
-    A --> H[PowerShell Logging]
-    A --> I[File Integrity Monitoring]
-    C --> B
-    H --> B
-    B --> D[Wazuh Agent]
-    I --> D
-    D --> E[Wazuh Manager - Linux VM]
-    E --> J[Wazuh Indexer]
-    J --> F[Wazuh Dashboard]
-    F --> G[Security Investigation]
+```text
+Windows Endpoint
+       |
+       |-- Windows Security Logs
+       |-- Sysmon
+       |-- PowerShell Logs
+       |-- File Integrity Monitoring
+       |
+   Wazuh Agent
+       |
+   Wazuh Manager
+       |
+   Wazuh Indexer
+       |
+   Wazuh Dashboard
+       |
+   Security Investigation
 ```
 
 ## Completed Labs
 
-| Lab | Description | Status |
+### Lab 01 — Authentication Monitoring
+
+- Windows authentication event monitoring.
+- Failed authentication detection.
+- Windows Security Event ID 4625 analysis.
+- Investigation of authentication failure codes.
+- Wazuh alert analysis.
+
+### Lab 02 — File Integrity Monitoring
+
+- File creation, modification, and deletion monitoring.
+- Real-time file integrity monitoring.
+- Who-data auditing.
+- Identification of responsible users and processes.
+- File hash and content change analysis.
+
+### Lab 03 — Sysmon Process Monitoring
+
+- Sysmon installation and configuration.
+- Process creation monitoring using Event ID 1.
+- Parent-child process investigation.
+- Account discovery activity detection.
+- SHA-256 hash verification.
+- MITRE ATT&CK technique analysis.
+
+### Lab 04 — Suspicious PowerShell Activity
+
+- PowerShell Script Block Logging (Event ID 4104).
+- PowerShell Module Logging (Event ID 4103).
+- Base64 encoding and decoding activity investigation.
+- Encoded PowerShell command detection.
+- PowerShell download activity investigation.
+- Correlation between PowerShell, Sysmon, and FIM events.
+- Wazuh archive analysis.
+- Investigation of legitimate administrative activity and detection limitations.
+
+### Lab 05 — Network Traffic Monitoring
+
+- Sysmon network connection monitoring (Event ID 3).
+- DNS query monitoring (Event ID 22).
+- DNS resolution and TCP connectivity testing.
+- Source and destination IP address analysis.
+- Network protocol and port investigation.
+- Process correlation using Process IDs and Process GUIDs.
+- Wazuh archive and built-in detection rule analysis.
+- IP address ownership and ASN investigation.
+- Threat intelligence enrichment using VirusTotal and IPinfo.
+- Investigation of shared CDN infrastructure and reputation limitations.
+
+## Project Roadmap
+
+| Lab | Topic | Status |
 |---|---|---|
-| [01 - Authentication Monitoring](./01-Authentication-Monitoring/) | Windows authentication failure investigation | Completed |
-| [02 - File Integrity Monitoring](./02-File-Integrity-Monitoring/) | File integrity, hash analysis and user attribution | Completed |
-| [03 - Sysmon and Process Monitoring](./03-Sysmon-Process-Monitoring/) | Process correlation and account discovery detection | Completed |
-| [04 - Suspicious PowerShell Activity](./04-Suspicious-PowerShell-Activity/) | PowerShell logging, encoded command detection, file download investigation and SIEM troubleshooting | Completed |
+| 01 | Authentication Monitoring | Completed |
+| 02 | File Integrity Monitoring | Completed |
+| 03 | Sysmon Process Monitoring | Completed |
+| 04 | Suspicious PowerShell Activity | Completed |
+| 05 | Network Traffic Monitoring | Completed |
+| 06 | Malware Detection and Threat Intelligence | Planned |
+| 07 | Brute Force Detection | Planned |
+| 08 | Custom Wazuh Detection Rules | Planned |
+| 09 | MITRE ATT&CK Threat Analysis | Planned |
+| 10 | Incident Response Investigation | Planned |
 
-## Detection Coverage
+## MITRE ATT&CK Techniques
 
-| Activity | Telemetry Source | Status |
-|---|---|---|
-| Failed authentication | Windows Security Event 4625 | Validated |
-| File creation, modification and deletion | Wazuh FIM | Validated |
-| User and process attribution | Wazuh Who-data | Validated |
-| Process creation | Sysmon Event 1 | Validated |
-| Account discovery | Sysmon and Wazuh | Validated |
-| PowerShell script execution | PowerShell Event 4104 | Validated |
-| PowerShell module activity | PowerShell Event 4103 | Collection validated |
-| Environment discovery | PowerShell and Wazuh | Validated |
-| Base64 decoding | Wazuh Rule 91809 | Validated |
-| Encoded PowerShell execution | Wazuh Rule 92057 | Validated |
-| PowerShell file transfer | PowerShell and FIM | Partially validated |
-| Network connections | Sysmon Event 3 | Planned |
-| Brute-force attacks | Windows Security Events | Planned |
-
-PowerShell file transfer was confirmed through local Script Block Logging and Wazuh FIM. A dedicated download-specific Wazuh alert was not observed.
-
-## MITRE ATT&CK Coverage
+The following techniques have been examined through controlled simulations and Wazuh alert investigations.
 
 | Technique ID | Technique |
 |---|---|
-| T1087 | Account Discovery |
 | T1059.001 | PowerShell |
+| T1087 | Account Discovery |
 | T1082 | System Information Discovery |
 | T1083 | File and Directory Discovery |
-| T1070.004 | File Deletion |
 | T1140 | Deobfuscate/Decode Files or Information |
-| T1105 | Ingress Tool Transfer |
+| T1070.004 | File Deletion |
 
-These techniques represent observed detection mappings or controlled simulations. Individual lab documentation describes the supporting evidence, mapping limitations and investigation results.
+MITRE ATT&CK mappings are evaluated against the actual observed behavior rather than automatically accepted as evidence of malicious activity.
 
-## Skills Demonstrated
+## Skills Developed
 
-### Security Monitoring
+- SIEM monitoring and alert triage.
+- Windows security event analysis.
+- Endpoint security monitoring.
+- Process tree investigation.
+- Log collection and decoding.
+- Cross-source event correlation.
+- Network traffic and DNS analysis.
+- File integrity monitoring.
+- PowerShell and Linux command-line analysis.
+- Threat intelligence enrichment.
+- Detection rule investigation.
+- Security investigation documentation.
 
-- SIEM deployment and configuration
-- Windows security event analysis
-- Endpoint security monitoring
-- File Integrity Monitoring (FIM)
-- Microsoft Sysmon
-- PowerShell Script Block Logging
-- PowerShell Module Logging
+## Investigation Methodology
 
-### Threat Detection and Investigation
+Each lab follows a structured security investigation process:
 
-- Security alert triage and classification
-- Process tree reconstruction
-- Process ID and GUID correlation
-- Cross-source event correlation
-- Event timeline reconstruction
-- Base64 encoding and decoding analysis
-- Cryptographic hash verification
-- MITRE ATT&CK analysis
-- Identification of potential detection gaps
+1. Configure and validate security telemetry.
+2. Generate controlled security-related activity.
+3. Identify relevant Windows and Sysmon events.
+4. Investigate Wazuh alerts and archived events.
+5. Correlate timestamps, processes, users, and network indicators.
+6. Analyze detection rules and MITRE ATT&CK mappings.
+7. Determine the nature of the observed activity.
+8. Document findings, evidence, and limitations.
 
-### System Administration and Troubleshooting
+## Key Lessons Learned
 
-- Windows registry and security policy configuration
-- Wazuh agent and manager configuration
-- Raw event analysis using Wazuh JSON archives
-- Linux log analysis using grep and jq
-- PowerShell security automation
-- Event collection and alert generation troubleshooting
-- Technical
+- Not every collected security event generates a SIEM alert.
+- Missing dashboard alerts do not necessarily indicate failed log collection.
+- Process GUIDs provide more reliable process correlation than Process IDs alone.
+- Legitimate administrative tools can generate suspicious behavior alerts.
+- Base64 encoding does not inherently indicate malicious activity.
+- IP reputation alone is insufficient to determine whether network activity is malicious.
+- Shared infrastructure can be associated with both legitimate and malicious activity.
+- Detection rules and MITRE ATT&CK mappings require contextual validation.
+- Comprehensive logging improves visibility but increases storage requirements and potential noise.
+
+## Repository Documentation
+
+Individual lab directories contain relevant investigation documentation, configuration files, commands, scripts, and supporting screenshots where applicable.
+
+The repository is continuously expanded as new security monitoring and investigation scenarios are completed.
+
+## Disclaimer
+
+All security simulations are performed within a controlled and authorized home lab environment.
+
+This project is intended exclusively for educational purposes, defensive cybersecurity research, and professional development.
+
+No unauthorized systems are targeted.
+
+## Author
+
+Alexandre de Oliveira Silva
+
+Computer Science Student | Cybersecurity
+
+**Certifications:**
+
+- CompTIA Security+
+- ISC2 Certified in Cybersecurity (CC)
+
+**Professional interests:** Security Operations, Threat Detection, Incident Response, and Cybersecurity Analysis.
+
+[LinkedIn](https://www.linkedin.com/in/alexandre-de-oliveira-silva-8698943b3/)
+
+[GitHub](https://github.com/Silvacy)
