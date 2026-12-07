@@ -1,12 +1,13 @@
+
 # SOC Home Lab
 
 ## Overview
 
 This project documents the development of a Security Operations Center (SOC) home lab focused on security monitoring, threat detection, log analysis, and incident investigation.
 
-The environment simulates real-world SOC activities using a Windows endpoint monitored by Wazuh SIEM, Sysmon, and native Windows security logging.
+The environment simulates real-world SOC activities using a Windows endpoint monitored by Wazuh SIEM, Sysmon, Microsoft Defender Antivirus, and native Windows security logging.
 
-The primary objective is to develop practical cybersecurity skills through controlled security simulations, telemetry analysis, event correlation, and investigation of suspicious activities.
+The primary objective is to develop practical cybersecurity skills through controlled security simulations, telemetry analysis, event correlation, threat intelligence enrichment, and security incident investigation.
 
 ## Lab Architecture
 
@@ -17,6 +18,8 @@ The primary objective is to develop practical cybersecurity skills through contr
 | SIEM | Wazuh |
 | Endpoint monitoring | Wazuh Agent |
 | System monitoring | Microsoft Sysmon |
+| Antivirus | Microsoft Defender Antivirus |
+| Malware simulation | EICAR |
 | Event analysis | Windows Event Viewer |
 | Command-line analysis | PowerShell, Linux, jq |
 | Threat intelligence | VirusTotal, IPinfo |
@@ -31,9 +34,10 @@ flowchart TD
         B("Sysmon Telemetry")
         C("PowerShell Logs")
         D("File Integrity Monitoring")
+        K("Microsoft Defender")
         E("Wazuh Agent")
 
-        A & B & C & D --> E
+        A & B & C & D & K --> E
     end
 
     subgraph SIEM["Wazuh SIEM · Linux VM"]
@@ -47,16 +51,20 @@ flowchart TD
     E -->|Event Forwarding| F
     H --> I("SOC Analyst")
     I --> J("Alert Triage & Investigation")
+    L("VirusTotal & IPinfo") -->|Threat Intelligence| J
+    J --> M("Incident Classification")
 
     classDef endpoint fill:#172554,stroke:#60a5fa,color:#ffffff
     classDef agent fill:#164e63,stroke:#22d3ee,color:#ffffff
     classDef siem fill:#312e81,stroke:#818cf8,color:#ffffff
     classDef analyst fill:#064e3b,stroke:#34d399,color:#ffffff
+    classDef intelligence fill:#78350f,stroke:#fbbf24,color:#ffffff
 
-    class A,B,C,D endpoint
+    class A,B,C,D,K endpoint
     class E agent
     class F,G,H siem
-    class I,J analyst
+    class I,J,M analyst
+    class L intelligence
 
     style ENDPOINT fill:#111827,stroke:#475569,color:#ffffff
     style SIEM fill:#111827,stroke:#818cf8,color:#ffffff
@@ -113,6 +121,20 @@ flowchart TD
 - Threat intelligence enrichment using VirusTotal and IPinfo.
 - Investigation of shared CDN infrastructure and reputation limitations.
 
+### Lab 06 — Malware Detection and Threat Intelligence
+
+- Microsoft Defender Antivirus integration with Wazuh.
+- Safe malware detection simulation using EICAR.
+- Malware detection and remediation event analysis (Event IDs 1116 and 1117).
+- High-severity malware alert investigation.
+- Detection and remediation correlation using Detection IDs.
+- PowerShell download activity investigation.
+- File Integrity Monitoring validation and visibility gap investigation.
+- Quarantine and remediation verification.
+- File reputation and hash-based threat intelligence analysis using VirusTotal.
+- Incident timeline reconstruction.
+- Incident classification as a Benign True Positive.
+
 ## Project Roadmap
 
 | Lab | Topic | Status |
@@ -122,11 +144,13 @@ flowchart TD
 | 03 | Sysmon Process Monitoring | Completed |
 | 04 | Suspicious PowerShell Activity | Completed |
 | 05 | Network Traffic Monitoring | Completed |
-| 06 | Malware Detection and Threat Intelligence | Planned |
+| 06 | Malware Detection and Threat Intelligence | Completed |
 | 07 | Brute Force Detection | Planned |
 | 08 | Custom Wazuh Detection Rules | Planned |
 | 09 | MITRE ATT&CK Threat Analysis | Planned |
 | 10 | Incident Response Investigation | Planned |
+
+**Progress: 6/10 labs completed (60%)**
 
 ## MITRE ATT&CK Techniques
 
@@ -155,7 +179,12 @@ MITRE ATT&CK mappings are evaluated against the actual observed behavior rather 
 - File integrity monitoring.
 - PowerShell and Linux command-line analysis.
 - Threat intelligence enrichment.
+- IP and file reputation analysis.
 - Detection rule investigation.
+- Malware alert investigation.
+- Remediation and quarantine verification.
+- Incident timeline reconstruction.
+- Security incident classification.
 - Security investigation documentation.
 
 ## Investigation Methodology
@@ -164,12 +193,14 @@ Each lab follows a structured security investigation process:
 
 1. Configure and validate security telemetry.
 2. Generate controlled security-related activity.
-3. Identify relevant Windows and Sysmon events.
+3. Identify relevant Windows, Sysmon, and endpoint security events.
 4. Investigate Wazuh alerts and archived events.
-5. Correlate timestamps, processes, users, and network indicators.
-6. Analyze detection rules and MITRE ATT&CK mappings.
-7. Determine the nature of the observed activity.
-8. Document findings, evidence, and limitations.
+5. Correlate timestamps, processes, users, and relevant indicators.
+6. Analyze detection rules and MITRE ATT&CK mappings where applicable.
+7. Enrich findings using external threat intelligence when relevant.
+8. Verify remediation actions when applicable.
+9. Determine and classify the nature of the observed activity.
+10. Document findings, evidence, and limitations.
 
 ## Key Lessons Learned
 
@@ -182,6 +213,12 @@ Each lab follows a structured security investigation process:
 - Shared infrastructure can be associated with both legitimate and malicious activity.
 - Detection rules and MITRE ATT&CK mappings require contextual validation.
 - Comprehensive logging improves visibility but increases storage requirements and potential noise.
+- A high-severity antivirus alert does not necessarily indicate an actual compromise.
+- Antivirus detection ratios must be interpreted alongside file identity and operational context.
+- Detection and remediation are separate stages of a security incident.
+- Successful remediation should be independently verified.
+- Missing telemetry should be investigated rather than interpreted as evidence that an activity never occurred.
+- Security investigations must distinguish confirmed evidence from assumptions.
 
 ## Repository Documentation
 
