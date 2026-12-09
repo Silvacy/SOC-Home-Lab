@@ -1,0 +1,20 @@
+# Individual Windows authentication failures
+rule.id: "60122"
+
+# Brute-force correlation alerts
+rule.id: "60204"
+
+# Failed authentication attempts targeting the test account
+data.win.system.eventID: "4625" AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# Successful authentication
+data.win.system.eventID: "4624" AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# Account lockout
+data.win.system.eventID: "4740" AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# Authentication failures originating from localhost
+data.win.system.eventID: "4625" AND data.win.eventdata.ipAddress: "127.0.0.1"
+
+# MITRE ATT&CK brute-force detection
+rule.mitre.id: "T1110"
