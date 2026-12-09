@@ -1,0 +1,14 @@
+<QueryList>
+  <Query Id="0" Path="Security">
+    <Select Path="Security">
+      *[System[
+        (EventID=4625 or EventID=4624 or EventID=4740)
+        and TimeCreated[timediff(@SystemTime) &lt;= 86400000]
+      ]]
+      and
+      *[EventData[
+        Data[@Name='TargetUserName']='SOC-TestUser'
+      ]]
+    </Select>
+  </Query>
+</QueryList>
