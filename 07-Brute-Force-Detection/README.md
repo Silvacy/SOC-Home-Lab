@@ -46,8 +46,6 @@ The following settings were identified:
 
 A temporary, non-administrative local account named `SOC-TestUser` was created for the simulation.
 
-![Account lockout policy](screenshots/account-lockout-policy.png)
-
 ## 2. Authentication Failure Simulation
 
 Repeated incorrect passwords were entered through the Windows interactive sign-in interface.
@@ -81,7 +79,7 @@ Wazuh successfully detected individual Windows authentication failures.
 |---|---|
 | Rule ID | 60122 |
 | Severity level | 5 |
-| Description | Windows Logon Failure |
+| Description | Logon Failure - Unknown user or bad password |
 | Event ID | 4625 |
 
 ![Wazuh failed logon alert](screenshots/wazuh-failed-logon-alert.png)
@@ -106,6 +104,8 @@ Additional authentication failures successfully triggered Wazuh's built-in corre
 | Correlation field | win.eventdata.ipAddress |
 | MITRE ATT&CK | T1110 — Brute Force |
 | Tactic | Credential Access |
+
+![Wazuh brute-force rule definition](screenshots/wazuh-brute-force-rule-definition.png)
 
 ![Brute force correlation alert](screenshots/brute-force-correlation-alert.png)
 
