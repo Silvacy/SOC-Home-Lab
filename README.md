@@ -78,7 +78,7 @@ flowchart TD
 | 01 | [Authentication Monitoring](01-Authentication-Monitoring/) | Completed |
 | 02 | [File Integrity Monitoring](02-File-Integrity-Monitoring/) | Completed |
 | 03 | [Sysmon Process Monitoring](03-Sysmon-Process-Monitoring/) | Completed |
-| 04 | [Suspicious PowerShell Activity](04-Suspicius-PowerShell-Activity/) | Completed |
+| 04 | [Suspicious PowerShell Activity](04-Suspicious-PowerShell-Activity/) | Completed |
 | 05 | [Network Monitoring and Threat Investigation](05-Network-Monitoring/) | Completed |
 | 06 | [Malware Detection and Threat Intelligence](06-Malware-Detection-and-Threat-Intelligence/) | Completed |
 | 07 | [Brute Force Detection and Investigation](07-Brute-Force-Detection/) | Completed |
@@ -130,7 +130,7 @@ flowchart TD
 - Wazuh archive analysis.
 - Investigation of legitimate administrative activity and detection limitations.
 
-[View Lab 04](04-Suspicius-PowerShell-Activity/)
+[View Lab 04](04-Suspicious-PowerShell-Activity/)
 
 ### Lab 05 — Network Monitoring and Threat Investigation
 
