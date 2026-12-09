@@ -1,4 +1,3 @@
-
 # SOC Home Lab
 
 ## Overview
@@ -8,6 +7,8 @@ This project documents the development of a Security Operations Center (SOC) hom
 The environment simulates real-world SOC activities using a Windows endpoint monitored by Wazuh SIEM, Sysmon, Microsoft Defender Antivirus, and native Windows security logging.
 
 The primary objective is to develop practical cybersecurity skills through controlled security simulations, telemetry analysis, event correlation, threat intelligence enrichment, and security incident investigation.
+
+**Current progress: 7/10 labs completed (70%)**
 
 ## Lab Architecture
 
@@ -70,6 +71,21 @@ flowchart TD
     style SIEM fill:#111827,stroke:#818cf8,color:#ffffff
 ```
 
+## Project Roadmap
+
+| Lab | Topic | Status |
+|---|---|---|
+| 01 | [Authentication Monitoring](01-Authentication-Monitoring/) | Completed |
+| 02 | [File Integrity Monitoring](02-File-Integrity-Monitoring/) | Completed |
+| 03 | [Sysmon Process Monitoring](03-Sysmon-Process-Monitoring/) | Completed |
+| 04 | [Suspicious PowerShell Activity](04-Suspicius-PowerShell-Activity/) | Completed |
+| 05 | [Network Monitoring and Threat Investigation](05-Network-Monitoring/) | Completed |
+| 06 | [Malware Detection and Threat Intelligence](06-Malware-Detection-and-Threat-Intelligence/) | Completed |
+| 07 | [Brute Force Detection and Investigation](07-Brute-Force-Detection/) | Completed |
+| 08 | Custom Wazuh Detection Rules | Planned |
+| 09 | MITRE ATT&CK Threat Analysis | Planned |
+| 10 | Incident Response Investigation | Planned |
+
 ## Completed Labs
 
 ### Lab 01 — Authentication Monitoring
@@ -78,7 +94,9 @@ flowchart TD
 - Failed authentication detection.
 - Windows Security Event ID 4625 analysis.
 - Investigation of authentication failure codes.
-- Wazuh alert analysis.
+- Wazuh alert analysis and classification.
+
+[View Lab 01](01-Authentication-Monitoring/)
 
 ### Lab 02 — File Integrity Monitoring
 
@@ -88,6 +106,8 @@ flowchart TD
 - Identification of responsible users and processes.
 - File hash and content change analysis.
 
+[View Lab 02](02-File-Integrity-Monitoring/)
+
 ### Lab 03 — Sysmon Process Monitoring
 
 - Sysmon installation and configuration.
@@ -96,6 +116,8 @@ flowchart TD
 - Account discovery activity detection.
 - SHA-256 hash verification.
 - MITRE ATT&CK technique analysis.
+
+[View Lab 03](03-Sysmon-Process-Monitoring/)
 
 ### Lab 04 — Suspicious PowerShell Activity
 
@@ -108,7 +130,9 @@ flowchart TD
 - Wazuh archive analysis.
 - Investigation of legitimate administrative activity and detection limitations.
 
-### Lab 05 — Network Traffic Monitoring
+[View Lab 04](04-Suspicius-PowerShell-Activity/)
+
+### Lab 05 — Network Monitoring and Threat Investigation
 
 - Sysmon network connection monitoring (Event ID 3).
 - DNS query monitoring (Event ID 22).
@@ -120,6 +144,8 @@ flowchart TD
 - IP address ownership and ASN investigation.
 - Threat intelligence enrichment using VirusTotal and IPinfo.
 - Investigation of shared CDN infrastructure and reputation limitations.
+
+[View Lab 05](05-Network-Monitoring/)
 
 ### Lab 06 — Malware Detection and Threat Intelligence
 
@@ -135,22 +161,43 @@ flowchart TD
 - Incident timeline reconstruction.
 - Incident classification as a Benign True Positive.
 
-## Project Roadmap
+[View Lab 06](06-Malware-Detection-and-Threat-Intelligence/)
 
-| Lab | Topic | Status |
+### Lab 07 — Brute Force Detection and Investigation
+
+- Windows account lockout policy analysis.
+- Controlled authentication failure simulation.
+- Windows Security Event ID 4625 investigation.
+- Individual authentication failure detection using Wazuh rule 60122.
+- Built-in correlation rule analysis.
+- Brute-force detection using Wazuh rule 60204.
+- Investigation of correlation frequency, timeframe, and source IP grouping.
+- Authentication attack timeline reconstruction.
+- Successful authentication investigation using Event ID 4624.
+- Account lockout investigation using Event ID 4740.
+- Validation of SIEM findings against original Windows event logs.
+- MITRE ATT&CK T1110 analysis.
+- Evidence-based incident classification.
+- Distinction between detection accuracy, malicious intent, and observed impact.
+
+[View Lab 07](07-Brute-Force-Detection/)
+
+## Security Telemetry
+
+| Source | Event ID | Description |
 |---|---|---|
-| 01 | Authentication Monitoring | Completed |
-| 02 | File Integrity Monitoring | Completed |
-| 03 | Sysmon Process Monitoring | Completed |
-| 04 | Suspicious PowerShell Activity | Completed |
-| 05 | Network Traffic Monitoring | Completed |
-| 06 | Malware Detection and Threat Intelligence | Completed |
-| 07 | Brute Force Detection | Planned |
-| 08 | Custom Wazuh Detection Rules | Planned |
-| 09 | MITRE ATT&CK Threat Analysis | Planned |
-| 10 | Incident Response Investigation | Planned |
+| Windows Security | 4624 | Successful authentication |
+| Windows Security | 4625 | Failed authentication |
+| Windows Security | 4740 | Account lockout |
+| Sysmon | 1 | Process creation |
+| Sysmon | 3 | Network connection |
+| Sysmon | 22 | DNS query |
+| PowerShell | 4103 | Module logging |
+| PowerShell | 4104 | Script block logging |
+| Microsoft Defender | 1116 | Threat detection |
+| Microsoft Defender | 1117 | Remediation action |
 
-**Progress: 6/10 labs completed (60%)**
+These event types have been monitored or investigated throughout the project. Not every investigated event type necessarily produced a matching event or SIEM alert.
 
 ## MITRE ATT&CK Techniques
 
@@ -164,28 +211,51 @@ The following techniques have been examined through controlled simulations and W
 | T1083 | File and Directory Discovery |
 | T1140 | Deobfuscate/Decode Files or Information |
 | T1070.004 | File Deletion |
+| T1110 | Brute Force |
 
 MITRE ATT&CK mappings are evaluated against the actual observed behavior rather than automatically accepted as evidence of malicious activity.
 
 ## Skills Developed
 
+### Security Operations
+
 - SIEM monitoring and alert triage.
 - Windows security event analysis.
 - Endpoint security monitoring.
+- Security incident classification.
+- Incident timeline reconstruction.
+- Evidence-based investigation and documentation.
+
+### Threat Detection and Analysis
+
 - Process tree investigation.
 - Log collection and decoding.
 - Cross-source event correlation.
-- Network traffic and DNS analysis.
-- File integrity monitoring.
-- PowerShell and Linux command-line analysis.
-- Threat intelligence enrichment.
-- IP and file reputation analysis.
-- Detection rule investigation.
+- Authentication failure analysis.
+- Brute-force detection.
+- SIEM correlation rule analysis.
+- MITRE ATT&CK technique analysis.
 - Malware alert investigation.
 - Remediation and quarantine verification.
-- Incident timeline reconstruction.
-- Security incident classification.
-- Security investigation documentation.
+
+### Network Security and Threat Intelligence
+
+- Network traffic and DNS analysis.
+- IP address ownership and ASN investigation.
+- Threat intelligence enrichment.
+- IP, domain, and file reputation analysis.
+- Investigation of shared network infrastructure.
+
+### Technical Skills
+
+- Wazuh configuration and investigation.
+- Microsoft Sysmon configuration.
+- File integrity monitoring.
+- PowerShell scripting and analysis.
+- Linux command-line analysis.
+- XML configuration and event filtering.
+- JSON log analysis using jq.
+- SHA-256 hash verification.
 
 ## Investigation Methodology
 
@@ -198,7 +268,7 @@ Each lab follows a structured security investigation process:
 5. Correlate timestamps, processes, users, and relevant indicators.
 6. Analyze detection rules and MITRE ATT&CK mappings where applicable.
 7. Enrich findings using external threat intelligence when relevant.
-8. Verify remediation actions when applicable.
+8. Investigate potential compromise and verify remediation when applicable.
 9. Determine and classify the nature of the observed activity.
 10. Document findings, evidence, and limitations.
 
@@ -217,12 +287,17 @@ Each lab follows a structured security investigation process:
 - Antivirus detection ratios must be interpreted alongside file identity and operational context.
 - Detection and remediation are separate stages of a security incident.
 - Successful remediation should be independently verified.
-- Missing telemetry should be investigated rather than interpreted as evidence that an activity never occurred.
+- SIEM correlation can identify suspicious authentication patterns independently of account lockout.
+- Correlation rules must be understood in terms of their frequency, timeframe, and grouping fields.
+- Alert document counts do not necessarily represent unique underlying events.
+- An unsuccessful attack can still represent malicious activity.
+- Detection accuracy, attacker intent, and observed impact must be evaluated independently.
+- Negative findings must be interpreted within the scope of available telemetry and the investigated time window.
 - Security investigations must distinguish confirmed evidence from assumptions.
 
 ## Repository Documentation
 
-Individual lab directories contain relevant investigation documentation, configuration files, commands, scripts, and supporting screenshots where applicable.
+Individual lab directories contain relevant investigation documentation, configuration files, commands, scripts, investigation queries, and supporting screenshots where applicable.
 
 The repository is continuously expanded as new security monitoring and investigation scenarios are completed.
 
@@ -245,7 +320,7 @@ Computer Science Student | Cybersecurity
 - CompTIA Security+
 - ISC2 Certified in Cybersecurity (CC)
 
-**Professional interests:** Security Operations, Threat Detection, Incident Response, and Cybersecurity Analysis.
+**Professional interests:** Security Operations, Threat Detection, Detection Engineering, Incident Response, and Cybersecurity Analysis.
 
 [LinkedIn](https://www.linkedin.com/in/alexandre-de-oliveira-silva-8698943b3/)
 
