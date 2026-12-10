@@ -1,0 +1,36 @@
+# Lab 08 - Custom Wazuh Detection Rules
+# Wazuh Dashboard investigation queries
+
+# Individual custom authentication alert
+rule.id: "100100"
+
+# Custom brute-force correlation alert
+rule.id: "100101"
+
+# All custom detection alerts
+rule.id: "100100" OR rule.id: "100101"
+
+# All Windows authentication failures
+data.win.system.eventID: "4625"
+
+# Failed authentication targeting the monitored account
+data.win.system.eventID: "4625" AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# Successful authentication targeting the monitored account
+data.win.system.eventID: "4624" AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# Trace a specific Windows event
+data.win.system.eventRecordID: "5163198"
+
+# Reconstruct the custom detection timeline
+(rule.id: "100100" OR rule.id: "100101") AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# Recommended timeline columns:
+# data.win.system.systemTime
+# data.win.system.eventRecordID
+# data.win.eventdata.targetUserName
+# rule.id
+# rule.level
+
+# Additional investigation query - MITRE ATT&CK
+rule.mitre.id: "T1110"
