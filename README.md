@@ -2,13 +2,13 @@
 
 ## Overview
 
-This project documents the development of a Security Operations Center (SOC) home lab focused on security monitoring, threat detection, log analysis, and incident investigation.
+This project documents the development of a Security Operations Center (SOC) home lab focused on security monitoring, threat detection, detection engineering, log analysis, and incident investigation.
 
 The environment simulates real-world SOC activities using a Windows endpoint monitored by Wazuh SIEM, Sysmon, Microsoft Defender Antivirus, and native Windows security logging.
 
-The primary objective is to develop practical cybersecurity skills through controlled security simulations, telemetry analysis, event correlation, threat intelligence enrichment, and security incident investigation.
+The primary objective is to develop practical cybersecurity skills through controlled security simulations, telemetry analysis, custom detection rule development, event correlation, threat intelligence enrichment, and security incident investigation.
 
-**Current progress: 7/10 labs completed (70%)**
+**Current progress: 8/10 labs completed (80%)**
 
 ## Lab Architecture
 
@@ -25,6 +25,7 @@ The primary objective is to develop practical cybersecurity skills through contr
 | Command-line analysis | PowerShell, Linux, jq |
 | Threat intelligence | VirusTotal, IPinfo |
 | Threat framework | MITRE ATT&CK |
+| Detection engineering | Wazuh XML Rules, PCRE2 |
 
 ### Monitoring Architecture
 
@@ -45,7 +46,9 @@ flowchart TD
         F("Wazuh Manager")
         G("Wazuh Indexer")
         H("Wazuh Dashboard")
+        N("Built-in & Custom Detection Rules")
 
+        N --> F
         F --> G --> H
     end
 
@@ -63,7 +66,7 @@ flowchart TD
 
     class A,B,C,D,K endpoint
     class E agent
-    class F,G,H siem
+    class F,G,H,N siem
     class I,J,M analyst
     class L intelligence
 
@@ -82,7 +85,7 @@ flowchart TD
 | 05 | [Network Monitoring and Threat Investigation](05-Network-Monitoring/) | Completed |
 | 06 | [Malware Detection and Threat Intelligence](06-Malware-Detection-and-Threat-Intelligence/) | Completed |
 | 07 | [Brute Force Detection and Investigation](07-Brute-Force-Detection/) | Completed |
-| 08 | Custom Wazuh Detection Rules | Planned |
+| 08 | [Custom Wazuh Detection Rules](08-Custom-Wazuh-Detection-Rules/) | Completed |
 | 09 | MITRE ATT&CK Threat Analysis | Planned |
 | 10 | Incident Response Investigation | Planned |
 
@@ -182,6 +185,26 @@ flowchart TD
 
 [View Lab 07](07-Brute-Force-Detection/)
 
+### Lab 08 — Custom Wazuh Detection Rules
+
+- Development of custom XML detection rules.
+- Investigation of Wazuh rule inheritance and decoder requirements.
+- Configuration backup, syntax validation, and rule deployment.
+- Account-specific authentication failure detection using custom rule 100100.
+- PCRE2 regular expressions and dynamic alert descriptions.
+- Positive and negative detection testing.
+- Investigation of synthetic event testing limitations using Wazuh Logtest.
+- End-to-end detection validation using real Windows authentication events.
+- Frequency-based authentication correlation using custom rule 100101.
+- Username-based event correlation.
+- Custom alert severity escalation from level 8 to level 12.
+- MITRE ATT&CK T1110 mapping.
+- Detection timeline reconstruction using original Windows timestamps and Event Record IDs.
+- False-positive risk assessment and detection tuning considerations.
+- Troubleshooting of event generation and timestamp discrepancies.
+
+[View Lab 08](08-Custom-Wazuh-Detection-Rules/)
+
 ## Security Telemetry
 
 | Source | Event ID | Description |
@@ -198,6 +221,23 @@ flowchart TD
 | Microsoft Defender | 1117 | Remediation action |
 
 These event types have been monitored or investigated throughout the project. Not every investigated event type necessarily produced a matching event or SIEM alert.
+
+## Custom Detection Rules
+
+The following custom Wazuh rules were developed and tested using real Windows authentication telemetry.
+
+| Rule ID | Severity | Detection |
+|---|---:|---|
+| 100100 | 8 | Failed authentication targeting a monitored account |
+| 100101 | 12 | Repeated authentication failures targeting a monitored account |
+
+The correlation rule was configured to detect three matching authentication failures within 120 seconds, grouped by target username.
+
+During controlled testing, three consecutive authentication failures occurred within approximately 3.92 seconds, with the third event generating the higher-severity correlation alert.
+
+These rules were designed for laboratory testing. Production thresholds and correlation behavior require additional validation and tuning.
+
+[View Custom Detection Configuration](08-Custom-Wazuh-Detection-Rules/configuration/local_rules.xml)
 
 ## MITRE ATT&CK Techniques
 
@@ -238,6 +278,21 @@ MITRE ATT&CK mappings are evaluated against the actual observed behavior rather 
 - Malware alert investigation.
 - Remediation and quarantine verification.
 
+### Detection Engineering
+
+- Custom Wazuh detection rule development.
+- XML rule configuration.
+- Rule inheritance and parent-child rule analysis.
+- PCRE2 regular expressions.
+- Dynamic alert descriptions.
+- Frequency-based event correlation.
+- Account-specific detection logic.
+- Positive and negative detection testing.
+- Configuration validation and deployment.
+- Decoder compatibility troubleshooting.
+- False-positive assessment and detection tuning considerations.
+- Custom MITRE ATT&CK mapping.
+
 ### Network Security and Threat Intelligence
 
 - Network traffic and DNS analysis.
@@ -256,6 +311,7 @@ MITRE ATT&CK mappings are evaluated against the actual observed behavior rather 
 - XML configuration and event filtering.
 - JSON log analysis using jq.
 - SHA-256 hash verification.
+- Wazuh Logtest and configuration validation.
 
 ## Investigation Methodology
 
@@ -267,10 +323,11 @@ Each lab follows a structured security investigation process:
 4. Investigate Wazuh alerts and archived events.
 5. Correlate timestamps, processes, users, and relevant indicators.
 6. Analyze detection rules and MITRE ATT&CK mappings where applicable.
-7. Enrich findings using external threat intelligence when relevant.
-8. Investigate potential compromise and verify remediation when applicable.
-9. Determine and classify the nature of the observed activity.
-10. Document findings, evidence, and limitations.
+7. Develop and validate custom detection logic when required.
+8. Enrich findings using external threat intelligence when relevant.
+9. Investigate potential compromise and verify remediation when applicable.
+10. Determine and classify the nature of the observed activity.
+11. Document findings, evidence, and limitations.
 
 ## Key Lessons Learned
 
@@ -294,12 +351,20 @@ Each lab follows a structured security investigation process:
 - Detection accuracy, attacker intent, and observed impact must be evaluated independently.
 - Negative findings must be interpreted within the scope of available telemetry and the investigated time window.
 - Security investigations must distinguish confirmed evidence from assumptions.
+- Valid detection rule syntax does not guarantee correct detection behavior.
+- Decoder compatibility and rule inheritance are essential for successful rule matching.
+- Positive and negative testing help evaluate detection accuracy and selectivity.
+- Real endpoint-generated telemetry can validate the complete detection pipeline.
+- Low correlation thresholds may increase false positives and alert fatigue.
+- Username-based and source-IP-based correlation provide complementary detection coverage.
+- Original event timestamps and Event Record IDs can support investigation when SIEM timestamp discrepancies occur.
+- Laboratory detection rules require additional validation before production deployment.
 
 ## Repository Documentation
 
 Individual lab directories contain relevant investigation documentation, configuration files, commands, scripts, investigation queries, and supporting screenshots where applicable.
 
-The repository is continuously expanded as new security monitoring and investigation scenarios are completed.
+The repository is continuously expanded as new security monitoring, detection engineering, and investigation scenarios are completed.
 
 ## Disclaimer
 
