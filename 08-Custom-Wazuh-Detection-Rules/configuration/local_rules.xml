@@ -1,6 +1,6 @@
 <!-- Custom Windows authentication detection rules -->
 
-<group name="Local,windows,">
+<group name="local,windows,">
 
   <!-- Individual authentication failure -->
 
