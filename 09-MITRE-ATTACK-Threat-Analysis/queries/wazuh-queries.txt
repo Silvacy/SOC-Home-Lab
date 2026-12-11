@@ -1,0 +1,40 @@
+# Lab 09 - MITRE ATT&CK Threat Analysis
+# Wazuh Dashboard investigation queries
+
+# Windows endpoint baseline
+agent.name: "WINDOWS-PC"
+
+# Registry modification alerts
+agent.name: "WINDOWS-PC" AND rule.mitre.id: "T1112"
+
+# Registry value addition investigation
+agent.name: "WINDOWS-PC" AND rule.mitre.id: "T1112" AND rule.id: "752"
+
+# Domain policy modification mapping investigation
+agent.name: "WINDOWS-PC" AND rule.mitre.id: "T1484" AND rule.id: "67028"
+
+# Correlate successful authentication with privileged logon
+# Run in Threat Hunting, not the MITRE-filtered Events interface
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "4624" AND data.win.eventdata.targetLogonId: "0x30c9f01"
+
+# Brute-force detection comparison
+agent.name: "WINDOWS-PC" AND rule.mitre.id: "T1110"
+
+# Additional investigation queries
+# The following queries are provided for future investigation
+# and were not independently executed during this lab.
+
+# Identify privileged logon events
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "4672"
+
+# Correlate both authentication events
+agent.name: "WINDOWS-PC" AND ((data.win.system.eventID: "4624" AND data.win.eventdata.targetLogonId: "0x30c9f01") OR (data.win.system.eventID: "4672" AND data.win.eventdata.subjectLogonId: "0x30c9f01"))
+
+# Compare built-in and custom brute-force rules
+agent.name: "WINDOWS-PC" AND (rule.id: "60204" OR rule.id: "100101")
+
+# Investigate account access removal mappings
+agent.name: "WINDOWS-PC" AND rule.mitre.id: "T1531"
+
+# Investigate file and directory discovery mappings
+agent.name: "WINDOWS-PC" AND rule.mitre.id: "T1083"
