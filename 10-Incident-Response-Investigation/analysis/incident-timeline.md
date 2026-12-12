@@ -33,7 +33,8 @@ These events preceded the main simulated authentication activity.
 | 10:46:50.269 | Encoded PowerShell process creation | Sysmon 1 | Sysmon |
 | 10:46:50 | Harmless decoded script block recorded | PowerShell 4104 | Windows |
 | 10:47:58 | Incident file creation detected | Rule 554 | Wazuh |
-| 10:49:07 | Incident file modified | Rule 550 | Wazuh |
+| 10:49:07 | Incident file modified | Rule 550 | File modification time (FIM) |
+| 10:49:09 | File modification alert generated | Rule 550 | Wazuh |
 | 10:51:51.958 | DNS resolution of example.com | Sysmon 22 | Sysmon |
 | 10:52:41.609 | Outbound TCP connection to 172.66.147.243:443 | Sysmon 3 | Sysmon |
 | 10:54:34.001 | EICAR test file detected | Defender 1116 | Windows |
