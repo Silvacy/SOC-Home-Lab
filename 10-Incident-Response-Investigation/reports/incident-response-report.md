@@ -339,12 +339,6 @@ Evidence:
 | T1110 | Brute Force | Controlled authentication failure simulation |
 | T1078 | Valid Accounts | Successful authentication observed |
 | T1059.001 | PowerShell | Process and script block execution validated |
-| T1087.001 | Local Account Discovery | Simulated |
-| T1033 | System Owner/User Discovery | Simulated |
-| T1069.001 | Local Groups | Simulated |
-| T1082 | System Information Discovery | Simulated |
-| T1057 | Process Discovery | Simulated |
-| T1049 | System Network Connections Discovery | Simulated |
 | T1565.001 | Stored Data Manipulation | Controlled file modification |
 | T1055 | Process Injection | Not established by the examined alert |
 | T1546.011 | Application Shimming | Likely legitimate compatibility activity |
