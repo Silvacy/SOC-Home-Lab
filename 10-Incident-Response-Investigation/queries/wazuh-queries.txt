@@ -1,0 +1,64 @@
+# SOC-2026-001
+# Wazuh Investigation Queries
+# Select the relevant investigation time range before execution.
+
+# Initial high-severity alert triage
+agent.name: "WINDOWS-PC" AND rule.level: >=10
+
+# Authentication correlation
+agent.name: "WINDOWS-PC" AND rule.id: "100101"
+
+# Authentication timeline
+agent.name: "WINDOWS-PC" AND data.win.eventdata.targetUserName: "SOC-TestUser" AND (data.win.system.eventID: "4625" OR data.win.system.eventID: "4624" OR data.win.system.eventID: "4740")
+
+# Successful authentication
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "4624" AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# Encoded PowerShell execution
+agent.name: "WINDOWS-PC" AND rule.id: "92057"
+
+# PowerShell script block correlation
+# No matching indexed alert was located.
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "4104" AND data.win.system.processID: "26892"
+
+# File integrity monitoring
+agent.name: "WINDOWS-PC" AND syscheck.path: *incident-001.txt
+
+# DNS investigation
+# No matching indexed alert was located.
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "22" AND data.win.eventdata.queryName: *example.com
+
+# Network process correlation
+# No matching indexed alert was located.
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "3" AND data.win.eventdata.processId: "300"
+
+# Defender detection and remediation
+agent.name: "WINDOWS-PC" AND (data.win.system.eventID: "1116" OR data.win.system.eventID: "1117")
+
+# Suspicious Explorer activity
+agent.name: "WINDOWS-PC" AND rule.id: "61640"
+
+# Application Compatibility Database
+agent.name: "WINDOWS-PC" AND rule.id: "92058"
+
+# Agent buffer flooding
+agent.name: "WINDOWS-PC" AND rule.id: "204"
+
+# Agent buffer status and recovery
+agent.name: "WINDOWS-PC" AND rule.groups: "agent_flooding"
+
+# Account management investigation
+agent.name: "WINDOWS-PC" AND (data.win.system.eventID: "4720" OR data.win.system.eventID: "4722" OR data.win.system.eventID: "4724" OR data.win.system.eventID: "4728" OR data.win.system.eventID: "4732" OR data.win.system.eventID: "4738")
+
+# Local Administrators group additions
+# No matching alert was located.
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "4732" AND data.win.eventdata.targetSid: "S-1-5-32-544"
+
+# Containment verification
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "4725" AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# Account deletion verification
+agent.name: "WINDOWS-PC" AND data.win.system.eventID: "4726" AND data.win.eventdata.targetUserName: "SOC-TestUser"
+
+# File deletion verification
+agent.name: "WINDOWS-PC" AND rule.id: "553" AND syscheck.path: *incident-001.txt
