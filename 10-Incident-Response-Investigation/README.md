@@ -69,7 +69,7 @@ The investigation focused on alert triage, cross-source event correlation, incid
 - Successful authentication was correlated with encoded PowerShell execution through the Windows Logon ID.
 - The encoded payload was safely decoded and identified as harmless.
 - File modifications were attributed to the parent PowerShell process through Who-data monitoring.
-- Independent SHA-256 verification confirmed the modified file's integrity.
+- Independent SHA-256 verification confirmed that the modified file matched the hash recorded by Wazuh FIM.
 - DNS and outbound HTTPS activity were correlated using Sysmon Process GUIDs.
 - Microsoft Defender successfully quarantined the EICAR test file in approximately 24.59 seconds.
 - PowerShell and network events were recovered directly from endpoint logs when corresponding Wazuh alerts could not be located.
